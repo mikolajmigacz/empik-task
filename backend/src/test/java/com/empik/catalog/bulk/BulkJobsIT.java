@@ -39,7 +39,7 @@ class BulkJobsIT extends PostgresIT {
     @Test
     void appliesDictionaryValueAndReportsPerItemFailures() throws Exception {
         UUID draft = insertProduct("201", false, 1);
-        // ACTIVE but without the required title: the partial write must fail it with ACTIVE_INCOMPLETE
+        // ACTIVE without required title → ACTIVE_INCOMPLETE
         UUID incompleteActive = insertProduct("202", true, 1);
 
         String body = """

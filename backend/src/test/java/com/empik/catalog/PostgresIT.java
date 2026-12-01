@@ -11,7 +11,7 @@ import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 import org.testcontainers.containers.PostgreSQLContainer;
 
-/** Shared Postgres container + clean fixture: root category "Root" with a required TEXT "title" and a DICTIONARY "publisher". */
+/** Shared Testcontainers Postgres + root/title/publisher fixture. */
 @SpringBootTest
 @AutoConfigureMockMvc
 public abstract class PostgresIT {

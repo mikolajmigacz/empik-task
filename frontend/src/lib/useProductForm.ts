@@ -44,6 +44,7 @@ export function useProductForm(mode: 'create' | 'edit', productId?: string) {
   const boundDefsKey = useRef<string>('')
   const pendingRelinkByCode = useRef<Record<string, FieldValue> | null>(null)
   const detailForBind = useRef<ProductDetail | null>(null)
+  const overwriteVersionRef = useRef<number | null>(null)
   const [bindGeneration, setBindGeneration] = useState(0)
 
   const productQuery = useQuery({
@@ -135,10 +136,12 @@ export function useProductForm(mode: 'create' | 'edit', productId?: string) {
         attributes: buildAttributesPayload(defs, valuesByDefId),
       }
       if (mode === 'edit') {
-        if (shell.version == null || !productId) {
+        const version = overwriteVersionRef.current ?? shell.version
+        overwriteVersionRef.current = null
+        if (version == null || !productId) {
           throw new Error('Missing version for update')
         }
-        return updateProduct(productId, { ...body, version: shell.version })
+        return updateProduct(productId, { ...body, version })
       }
       return createProduct(body)
     },
@@ -174,6 +177,18 @@ export function useProductForm(mode: 'create' | 'edit', productId?: string) {
     setIncompleteCodes([])
   }
 
+  function overwriteWithServerVersion() {
+    if (!conflict) {
+      return
+    }
+    overwriteVersionRef.current = conflict.version
+    setShell((s) => ({ ...s, version: conflict.version }))
+    queryClient.setQueryData(['product', conflict.id], conflict)
+    setConflict(null)
+    clearFormFeedback()
+    saveMutation.mutate()
+  }
+
   return {
     shell,
     setShell,
@@ -189,6 +204,7 @@ export function useProductForm(mode: 'create' | 'edit', productId?: string) {
     effectiveQuery,
     handleCategoryChange,
     applyDetail,
+    overwriteWithServerVersion,
     saveMutation,
     clearFormFeedback,
     queryClient,

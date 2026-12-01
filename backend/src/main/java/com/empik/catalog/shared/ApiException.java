@@ -35,7 +35,7 @@ public class ApiException extends RuntimeException {
         return fields;
     }
 
-    /** Set only for OPTIMISTIC_LOCK: the product whose current state is returned to the client. */
+    /** OPTIMISTIC_LOCK only: id of winning product. */
     public UUID productId() {
         return productId;
     }

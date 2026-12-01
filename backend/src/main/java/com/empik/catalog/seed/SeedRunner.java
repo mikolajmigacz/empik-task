@@ -231,7 +231,7 @@ public class SeedRunner implements ApplicationRunner {
         UUID rootId = root.id();
 
         List<AttributeDefinition> defs = new ArrayList<>();
-        // shared across the catalog; "publisher" is what the list dictionary filter targets
+        // publisher = shared dict attr used by list filter demos
         defs.add(def(rootId, "title", "Tytuł / nazwa", AttributeType.TEXT, true, false, null));
         defs.add(def(rootId, "publisher", "Wydawnictwo", AttributeType.DICTIONARY, true, false, pools.get("publishers")));
         defs.add(def(books, "author", "Autor", AttributeType.DICTIONARY, true, true, pools.get("authors")));
@@ -341,7 +341,7 @@ public class SeedRunner implements ApplicationRunner {
             String ean = "2" + String.format("%012d", i);
 
             if (demo) {
-                // full validation path: ACTIVE is rejected by the service unless complete
+                // demo goes through ProductService (ACTIVE incomplete → 422)
                 ProductStatus status = wantActive ? ProductStatus.ACTIVE : ProductStatus.DRAFT;
                 productService.create(new ProductCommand(ean, name, category.id(), status, assignments, null));
                 continue;

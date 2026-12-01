@@ -72,7 +72,7 @@ public class ProductQueryService {
         return new Page<>(products.search(filter, path), filter.page(), filter.size(), products.count(filter, path));
     }
 
-    /** All product ids matching the filter (no paging) — used to freeze bulk membership. */
+    /** All matching ids (bulk freeze). */
     public List<UUID> findIds(ProductFilter filter) {
         Optional<String> prefix = pathPrefix(filter);
         if (filter.categoryId() != null && prefix.isEmpty()) {

@@ -17,7 +17,7 @@ public class ApiExceptionHandler {
 
     @ExceptionHandler(ApiException.class)
     public ResponseEntity<ApiError> handle(ApiException ex) {
-        // OPTIMISTIC_LOCK carries the winning state so the client can reconcile.
+        // OPTIMISTIC_LOCK: attach current product for client reconcile
         ProductResponse current = ex.productId() == null
                 ? null
                 : products.findDetail(ex.productId()).map(ProductResponse::from).orElse(null);

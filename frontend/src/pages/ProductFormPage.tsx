@@ -77,6 +77,7 @@ export function ProductFormPage({ mode, productId }: Props) {
             form.applyDetail(current)
             form.queryClient.setQueryData(['product', current.id], current)
           }}
+          onOverwrite={form.overwriteWithServerVersion}
         />
       )}
     </Box>

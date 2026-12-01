@@ -83,7 +83,7 @@ public class ProductRepository {
         });
     }
 
-    /** Compare-and-set on version; returns rows updated (0 = lost the race). */
+    /** CAS on version; 0 = lost race. */
     public int update(Product p, int expectedVersion) {
         Map<String, Object> params = productParams(p);
         params.put("expectedVersion", expectedVersion);
@@ -119,7 +119,7 @@ public class ProductRepository {
         return jdbc.sql(sql.toString()).params(filterParams(f, pathPrefix)).query(Long.class).single();
     }
 
-    /** All matching ids without paging — used to freeze bulk membership. */
+    /** All matching ids (bulk freeze). */
     public List<UUID> findIds(ProductFilter f, String pathPrefix) {
         StringBuilder sql = new StringBuilder("SELECT p.id FROM product p");
         appendFromWhere(sql, f, pathPrefix);
@@ -146,7 +146,7 @@ public class ProductRepository {
 
     private static void appendFromWhere(StringBuilder sql, ProductFilter f, String pathPrefix) {
         if (pathPrefix != null) {
-            // subtree = the category itself or anything below it (prefix match on materialized path)
+            // category subtree via materialized path prefix
             sql.append(" JOIN category c ON c.id = p.category_id"
                     + " AND (c.path = :pathPrefix OR c.path LIKE :pathPrefix || '/%')");
         }

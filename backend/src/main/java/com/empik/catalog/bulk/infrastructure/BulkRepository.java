@@ -108,7 +108,7 @@ public class BulkRepository {
                 .update();
     }
 
-    /** RUNNING jobs started before {@code before} are considered abandoned and marked FAILED. */
+    /** Reclaim abandoned RUNNING jobs. */
     public int reclaimStuck(Instant before, Instant finishedAt) {
         return jdbc.sql("UPDATE bulk_job SET state = 'FAILED', finished_at = :finishedAt"
                         + " WHERE state = 'RUNNING' AND started_at < :before")
@@ -117,7 +117,7 @@ public class BulkRepository {
                 .update();
     }
 
-    /** Freezes membership; ids that no longer exist as products are skipped. */
+    /** Insert frozen membership; skip missing product ids. */
     public void insertItems(UUID jobId, Collection<UUID> productIds) {
         if (productIds.isEmpty()) {
             return;

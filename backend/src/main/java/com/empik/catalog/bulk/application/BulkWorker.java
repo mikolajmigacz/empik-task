@@ -16,7 +16,6 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-/** Polls for PENDING bulk jobs, freezes membership, and applies the value chunk by chunk. */
 @Component
 @Profile("!seed")
 public class BulkWorker {
@@ -56,7 +55,7 @@ public class BulkWorker {
         }
     }
 
-    /** RUNNING jobs older than the stuck timeout (crashed worker) are marked FAILED. */
+    /** Mark abandoned RUNNING jobs as FAILED. */
     public void reclaimStuck(Instant now) {
         bulk.reclaimStuck(now.minus(properties.stuckTimeout()), now);
     }

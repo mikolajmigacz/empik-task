@@ -13,17 +13,18 @@ import { formatStatusLabel } from '../../lib/labels'
 type Props = {
   current: ProductDetail
   onReload: () => void
+  onOverwrite: () => void
   onCancel: () => void
 }
 
-export function ConflictDialog({ current, onReload, onCancel }: Props) {
+export function ConflictDialog({ current, onReload, onOverwrite, onCancel }: Props) {
   return (
     <Dialog open aria-labelledby="conflict-title" onClose={onCancel}>
       <DialogTitle id="conflict-title">Product was modified</DialogTitle>
       <DialogContent>
         <Typography sx={{ mb: 2 }}>
-          Someone else saved this product (version {current.version}). Reload to load their changes,
-          or cancel to keep editing your draft locally.
+          Someone else saved this product (version {current.version}). Reload their data, or
+          overwrite with your local edits using their version.
         </Typography>
         <Stack spacing={1} component="dl" sx={{ m: 0 }}>
           <div>
@@ -54,8 +55,9 @@ export function ConflictDialog({ current, onReload, onCancel }: Props) {
       </DialogContent>
       <DialogActions>
         <Button onClick={onCancel}>Cancel</Button>
-        <Button variant="contained" onClick={onReload}>
-          Reload
+        <Button onClick={onReload}>Reload</Button>
+        <Button variant="contained" onClick={onOverwrite}>
+          Overwrite
         </Button>
       </DialogActions>
     </Dialog>

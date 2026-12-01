@@ -17,7 +17,6 @@ import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Bulk job intake (validation + enqueue), status lookup, and membership freezing. MVP: DICTIONARY attributes only. */
 @Service
 public class BulkService {
 
@@ -79,7 +78,7 @@ public class BulkService {
         return bulk.findById(id).orElseThrow(() -> ApiException.notFound("Bulk job not found: " + id));
     }
 
-    /** Resolves the target products once and stores them as bulk_job_item rows (frozen membership). */
+    /** Freeze membership into bulk_job_item (snapshot at start). */
     @Transactional
     public void freezeMembership(UUID jobId, BulkRequest request) {
         List<UUID> ids;

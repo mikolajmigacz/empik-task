@@ -78,7 +78,7 @@ export function serializeListParams(params: ProductListParams): URLSearchParams 
   return out
 }
 
-/** Query string for GET /api/products — attr/dict only as a complete pair. */
+/** GET /api/products query; attrId+dictValueId only as a pair. */
 export function toApiQuery(params: ProductListParams): Record<string, string | undefined> {
   const pairComplete = Boolean(params.attrId && params.dictValueId)
   return {
