@@ -1,0 +1,17 @@
+spring:
+  main:
+    web-application-type: none
+  task:
+    scheduling:
+      enabled: false
+
+catalog:
+  seed:
+    mode: full
+    products: 200000
+    categories: 500
+    attributes: 300
+    dictionary-values: 50000
+    active-ratio: 0.30
+    avg-values-per-product: 20
+    wipe: true

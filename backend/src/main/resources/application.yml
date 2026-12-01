@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: catalog
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/catalog}
+    username: ${SPRING_DATASOURCE_USERNAME:catalog}
+    password: ${SPRING_DATASOURCE_PASSWORD:catalog}
+  flyway:
+    enabled: true
+
+server:
+  port: ${SERVER_PORT:8080}
+
+catalog:
+  bulk:
+    chunk-size: 200
+    worker-interval-ms: 1000
+    stuck-timeout: 5m
+  seed:
+    mode: full
+    wipe: true
