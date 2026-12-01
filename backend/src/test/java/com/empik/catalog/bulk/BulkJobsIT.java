@@ -69,4 +69,34 @@ class BulkJobsIT extends PostgresIT {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("BULK_ATTR_TYPE_UNSUPPORTED"));
     }
+
+    @Test
+    void freezesMembershipFromFilterSnapshot() throws Exception {
+        UUID match = insertProduct("203", false, 1);
+        insertProduct("204", true, 2); // ACTIVE — outside DRAFT snapshot
+
+        String body = """
+                {"filterSnapshot":{"status":"DRAFT"},"attributeDefinitionId":"%s","dictionaryValueId":"%s"}
+                """.formatted(PUBLISHER, ZNAK);
+        String accepted = mvc.perform(post("/api/bulk-jobs").contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isAccepted())
+                .andReturn().getResponse().getContentAsString();
+
+        String done = awaitFinished(JsonPath.read(accepted, "$.id"));
+        assertEquals("COMPLETED", JsonPath.read(done, "$.state"));
+        assertEquals(1, (int) JsonPath.read(done, "$.totalEstimate"));
+        assertEquals(1, (int) JsonPath.read(done, "$.succeeded"));
+        assertEquals(0, (int) JsonPath.read(done, "$.failed"));
+
+        Integer applied = jdbc.queryForObject(
+                """
+                SELECT count(*) FROM product_attribute_value
+                WHERE product_id = ? AND attribute_definition_id = ? AND dictionary_value_id = ?
+                """,
+                Integer.class,
+                match,
+                PUBLISHER,
+                ZNAK);
+        assertEquals(1, applied);
+    }
 }

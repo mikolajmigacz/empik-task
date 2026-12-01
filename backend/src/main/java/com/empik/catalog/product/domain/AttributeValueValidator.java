@@ -7,8 +7,6 @@ import com.empik.catalog.shared.ApiException;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 
 public final class AttributeValueValidator {
 
@@ -16,6 +14,13 @@ public final class AttributeValueValidator {
     }
 
     public static void validate(AttributeDefinition def, List<AttributeValue> values, Map<UUID, DictionaryValue> dictById) {
+        if (!def.multiValue() && values.size() > 1) {
+            throw ApiException.validation(
+                    "Attribute " + def.code() + " does not allow multiple values",
+                    def.code(),
+                    "MULTI_VALUE_NOT_ALLOWED",
+                    "Attribute does not allow multiple values");
+        }
         for (AttributeValue v : values) {
             boolean matches = switch (def.type()) {
                 case TEXT -> v instanceof AttributeValue.Text;
@@ -56,9 +61,5 @@ public final class AttributeValueValidator {
                         "Wrong dictionary");
             }
         }
-    }
-
-    public static Map<UUID, UUID> dictionaryMembership(Map<UUID, List<AttributeValue>> valuesByDef, List<DictionaryValue> found) {
-        return found.stream().collect(Collectors.toMap(DictionaryValue::id, DictionaryValue::dictionaryId));
     }
 }

@@ -87,7 +87,11 @@ export function valuesByCode(
   return out
 }
 
-function compatible(prev: FieldValue, def: EffectiveAttribute): boolean {
+function compatible(
+  prev: FieldValue,
+  def: EffectiveAttribute,
+  prevDef: EffectiveAttribute | undefined,
+): boolean {
   switch (def.type) {
     case 'TEXT':
       return prev.kind === 'text'
@@ -96,18 +100,26 @@ function compatible(prev: FieldValue, def: EffectiveAttribute): boolean {
     case 'BOOLEAN':
       return prev.kind === 'boolean'
     case 'DICTIONARY':
-      return prev.kind === 'dictionary'
+      return (
+        prev.kind === 'dictionary' &&
+        prevDef != null &&
+        prevDef.dictionaryId != null &&
+        prevDef.dictionaryId === def.dictionaryId
+      )
   }
 }
 
+/** Keep-by-code (+ same type / dictionary) — mirrors backend CategoryAttributeRemapper. */
 export function relinkByCode(
   prevByCode: Record<string, FieldValue>,
+  oldDefs: EffectiveAttribute[],
   newDefs: EffectiveAttribute[],
 ): Record<string, FieldValue> {
+  const oldByCode = new Map(oldDefs.map((d) => [d.code, d]))
   const out: Record<string, FieldValue> = {}
   for (const def of newDefs) {
     const prev = prevByCode[def.code]
-    if (prev && compatible(prev, def)) {
+    if (prev && compatible(prev, def, oldByCode.get(def.code))) {
       out[def.id] = prev
     } else {
       out[def.id] = emptyFieldValue(def)

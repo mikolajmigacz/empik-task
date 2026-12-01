@@ -30,7 +30,11 @@ export function ProductListPage() {
 
   function toggleId(id: string) {
     setSelection((prev) => {
-      if (!prev || prev.mode === 'allMatching') {
+      // filterSnapshot has no exclusions — leave allMatching via Clear or re-select rows
+      if (prev?.mode === 'allMatching') {
+        return null
+      }
+      if (!prev) {
         return { mode: 'ids', ids: new Set([id]) }
       }
       const next = new Set(prev.ids)
@@ -70,6 +74,11 @@ export function ProductListPage() {
         {selectionIsActive(selection) && selection?.mode === 'ids' && (
           <Typography variant="body2" color="text.secondary">
             {selection.ids.size} row(s) checked
+          </Typography>
+        )}
+        {selection?.mode === 'allMatching' && (
+          <Typography variant="body2" color="text.secondary">
+            All products matching current filters (uncheck a row to clear)
           </Typography>
         )}
       </Stack>

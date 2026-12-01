@@ -55,6 +55,21 @@ class ProductCompletenessIT extends PostgresIT {
     }
 
     @Test
+    void multiValueRejectedWhenDefinitionIsSingleValue() throws Exception {
+        mvc.perform(post("/api/products").contentType(MediaType.APPLICATION_JSON)
+                        .content(body(
+                                "115",
+                                "DRAFT",
+                                """
+                                {"attributeDefinitionId":"11111111-1111-1111-1111-111111111111","values":[{"text":"A"},{"text":"B"}]}
+                                """,
+                                "")))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("VALIDATION"))
+                .andExpect(jsonPath("$.fields[0].code").value("MULTI_VALUE_NOT_ALLOWED"));
+    }
+
+    @Test
     void staleVersionReturnsOptimisticLockWithCurrentProduct() throws Exception {
         String created = mvc.perform(post("/api/products").contentType(MediaType.APPLICATION_JSON)
                         .content(body("114", "DRAFT", TITLE_ATTR, "")))

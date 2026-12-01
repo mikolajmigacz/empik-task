@@ -10,7 +10,6 @@ import java.util.UUID;
 import java.util.function.Function;
 import org.springframework.stereotype.Component;
 
-/** Keep-by-code on category change; drop orphan/type/dict mismatch. */
 @Component
 public class CategoryAttributeRemapper {
 

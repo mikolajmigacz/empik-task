@@ -42,7 +42,10 @@ export function useProductForm(mode: 'create' | 'edit', productId?: string) {
 
   const hydratedProductId = useRef<string | null>(null)
   const boundDefsKey = useRef<string>('')
-  const pendingRelinkByCode = useRef<Record<string, FieldValue> | null>(null)
+  const pendingRelink = useRef<{
+    byCode: Record<string, FieldValue>
+    oldDefs: EffectiveAttribute[]
+  } | null>(null)
   const detailForBind = useRef<ProductDetail | null>(null)
   const overwriteVersionRef = useRef<number | null>(null)
   const [bindGeneration, setBindGeneration] = useState(0)
@@ -78,7 +81,7 @@ export function useProductForm(mode: 'create' | 'edit', productId?: string) {
     hydratedProductId.current = productQuery.data.id
     detailForBind.current = productQuery.data
     boundDefsKey.current = ''
-    pendingRelinkByCode.current = null
+    pendingRelink.current = null
     setShell(shellFromDetail(productQuery.data))
   }, [mode, productQuery.data])
 
@@ -91,9 +94,11 @@ export function useProductForm(mode: 'create' | 'edit', productId?: string) {
       return
     }
 
-    if (pendingRelinkByCode.current) {
-      setValuesByDefId(relinkByCode(pendingRelinkByCode.current, effectiveQuery.data))
-      pendingRelinkByCode.current = null
+    if (pendingRelink.current) {
+      setValuesByDefId(
+        relinkByCode(pendingRelink.current.byCode, pendingRelink.current.oldDefs, effectiveQuery.data),
+      )
+      pendingRelink.current = null
       detailForBind.current = null
     } else if (
       detailForBind.current &&
@@ -112,7 +117,7 @@ export function useProductForm(mode: 'create' | 'edit', productId?: string) {
     if (nextCategoryId === shell.categoryId) {
       return
     }
-    pendingRelinkByCode.current = valuesByCode(defs, valuesByDefId)
+    pendingRelink.current = { byCode: valuesByCode(defs, valuesByDefId), oldDefs: defs }
     boundDefsKey.current = ''
     setShell((s) => ({ ...s, categoryId: nextCategoryId }))
   }
@@ -121,7 +126,7 @@ export function useProductForm(mode: 'create' | 'edit', productId?: string) {
     hydratedProductId.current = detail.id
     detailForBind.current = detail
     boundDefsKey.current = ''
-    pendingRelinkByCode.current = null
+    pendingRelink.current = null
     setShell(shellFromDetail(detail))
     setBindGeneration((n) => n + 1)
   }

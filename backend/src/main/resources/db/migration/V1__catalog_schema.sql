@@ -1,4 +1,4 @@
--- Catalog schema: tables + constraints + list/dict/bulk indexes (ARCHITECTURE §5).
+-- Catalog schema: tables, constraints, list/dict/bulk indexes.
 
 CREATE TABLE dictionary (
     id   UUID PRIMARY KEY,
@@ -52,7 +52,7 @@ CREATE TABLE product (
     CONSTRAINT uq_product_ean UNIQUE (ean)
 );
 
--- EAV typed columns (D4) — not JSONB-only.
+-- EAV typed columns (not JSONB-only).
 CREATE TABLE product_attribute_value (
     id                      UUID PRIMARY KEY,
     product_id              UUID NOT NULL REFERENCES product (id) ON DELETE CASCADE,
@@ -77,7 +77,7 @@ CREATE TABLE bulk_job (
     error_sample   JSONB NOT NULL DEFAULT '[]'::jsonb
 );
 
--- Frozen membership for async bulk (D16).
+-- Frozen membership for async bulk.
 CREATE TABLE bulk_job_item (
     job_id      UUID NOT NULL REFERENCES bulk_job (id) ON DELETE CASCADE,
     product_id  UUID NOT NULL REFERENCES product (id),
@@ -99,7 +99,7 @@ CREATE INDEX idx_product_updated_at ON product (updated_at DESC);
 -- List: category filter.
 CREATE INDEX idx_product_category_id ON product (category_id);
 
--- Subtree: path LIKE prefix% (materialized path string, D3).
+-- Subtree: path LIKE prefix% (materialized path).
 CREATE INDEX idx_category_path_prefix ON category (path text_pattern_ops);
 
 -- Dict filter on product list: EXISTS pav WHERE attr + dict value.

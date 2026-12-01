@@ -341,7 +341,6 @@ public class SeedRunner implements ApplicationRunner {
             String ean = "2" + String.format("%012d", i);
 
             if (demo) {
-                // demo goes through ProductService (ACTIVE incomplete → 422)
                 ProductStatus status = wantActive ? ProductStatus.ACTIVE : ProductStatus.DRAFT;
                 productService.create(new ProductCommand(ean, name, category.id(), status, assignments, null));
                 continue;
@@ -350,7 +349,11 @@ public class SeedRunner implements ApplicationRunner {
             Map<UUID, List<AttributeValue>> valuesByDef = new HashMap<>();
             assignments.forEach(a -> valuesByDef.put(a.attributeDefinitionId(), a.values()));
             Completeness.Result result = completeness.evaluate(effective, valuesByDef, dictionaryIdByValueId);
-            ProductStatus status = wantActive && result.isComplete() ? ProductStatus.ACTIVE : ProductStatus.DRAFT;
+            if (wantActive && !result.isComplete()) {
+                throw new IllegalStateException(
+                        "Seed refuse incomplete ACTIVE ean=" + ean + " missing=" + result.missingCodes());
+            }
+            ProductStatus status = wantActive ? ProductStatus.ACTIVE : ProductStatus.DRAFT;
             UUID id = UUID.randomUUID();
             productBatch.add(new Product(id, ean, name, category.id(), status,
                     now.minusSeconds(cfg.products() - i), 0, category.pathLabel(), result.filled(), result.total()));
