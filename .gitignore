@@ -1,52 +1,36 @@
-# OS / IDE
+# OS
 .DS_Store
 Thumbs.db
+
+# IDE
 .idea/
 .vscode/
 *.iml
 *.swp
 
-# Cursor / local agent
-.cursor/
-
-# Local knowledge (not the app) — keep pre-ship QA artifacts tracked
-docs/*
-!docs/qa/
-docs/qa/*
-!docs/qa/PRE-SHIP-*.md
-email.txt
-job_offer_desc.txt
-zadanie.md
-zadanie.pdf
-zadanie-full.txt
-zadanie*.txt
-zadanie*.pdf
-zadanie*.md
-
-# Env / secrets
+# Env
 .env
 .env.*
 !.env.example
 
 # Backend (Gradle)
-backend/.gradle/
-backend/build/
-backend/out/
-backend/bin/
+.gradle/
+build/
+out/
+bin/
 *.class
 *.jar
-!backend/gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.jar
+!**/gradle/wrapper/gradle-wrapper.jar
 
 # Frontend (Node)
-frontend/node_modules/
-frontend/dist/
-frontend/.vite/
+node_modules/
+dist/
+.vite/
+coverage/
 *.log
 npm-debug.log*
 
 # Misc
 *.tmp
-coverage/
 .kotlin/
-
-.submission-snapshot/
