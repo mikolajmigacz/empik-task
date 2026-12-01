@@ -1,6 +1,5 @@
 package com.empik.catalog.seed;
 
-
 import com.empik.catalog.category.domain.AttributeType;
 import com.empik.catalog.product.domain.Assignment;
 import com.empik.catalog.category.domain.AttributeDefinition;

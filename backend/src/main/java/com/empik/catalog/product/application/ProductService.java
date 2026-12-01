@@ -65,10 +65,6 @@ public class ProductService {
         this.queries = queries;
     }
 
-    public Product get(UUID id) {
-        return queries.get(id);
-    }
-
     @Transactional
     public Product create(ProductCommand command) {
         return apply(UUID.randomUUID(), null, command, command.attributes());

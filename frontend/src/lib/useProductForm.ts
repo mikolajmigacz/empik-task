@@ -128,6 +128,7 @@ export function useProductForm(mode: 'create' | 'edit', productId?: string) {
     detailForBind.current = detail
     boundDefsKey.current = ''
     pendingRelink.current = null
+    queryClient.setQueryData(['product', detail.id], detail)
     setShell(shellFromDetail(detail))
     setBindGeneration((n) => n + 1)
   }
@@ -226,6 +227,5 @@ export function useProductForm(mode: 'create' | 'edit', productId?: string) {
     overwriteWithServerVersion,
     saveMutation,
     clearFormFeedback,
-    queryClient,
   }
 }

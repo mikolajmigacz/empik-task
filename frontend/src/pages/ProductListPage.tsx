@@ -30,7 +30,7 @@ export function ProductListPage() {
 
   function toggleId(id: string) {
     setSelection((prev) => {
-      // filterSnapshot has no exclusions — leave allMatching via Clear or re-select rows
+      // allMatching has no row exclusions — toggle clears selection
       if (prev?.mode === 'allMatching') {
         return null
       }

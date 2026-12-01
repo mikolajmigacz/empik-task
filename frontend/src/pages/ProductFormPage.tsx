@@ -75,7 +75,6 @@ export function ProductFormPage({ mode, productId }: Props) {
             const current = form.conflict!
             form.setConflict(null)
             form.applyDetail(current)
-            form.queryClient.setQueryData(['product', current.id], current)
           }}
           onOverwrite={form.overwriteWithServerVersion}
         />

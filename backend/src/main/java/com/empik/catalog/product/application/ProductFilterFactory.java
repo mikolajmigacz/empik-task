@@ -12,6 +12,16 @@ public final class ProductFilterFactory {
 
     private ProductFilterFactory() {}
 
+    /** Filter for bulk id freeze (page/size unused by findIds). */
+    public static ProductFilter matching(
+            String q,
+            UUID categoryId,
+            ProductStatus status,
+            UUID attrId,
+            UUID dictValueId) {
+        return normalize(q, categoryId, status, attrId, dictValueId, null, null, 0, DEFAULT_PAGE_SIZE);
+    }
+
     public static ProductFilter normalize(
             String q,
             UUID categoryId,

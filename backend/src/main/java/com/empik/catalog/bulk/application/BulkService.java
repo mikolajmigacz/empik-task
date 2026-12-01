@@ -86,16 +86,8 @@ public class BulkService {
             ids = request.productIds().stream().distinct().toList();
         } else if (request.filterSnapshot() != null) {
             FilterSnapshot s = request.filterSnapshot();
-            ProductFilter filter = ProductFilterFactory.normalize(
-                    s.q(),
-                    s.categoryId(),
-                    s.status(),
-                    s.attrId(),
-                    s.dictValueId(),
-                    s.sort(),
-                    s.order(),
-                    0,
-                    ProductFilterFactory.MAX_PAGE_SIZE);
+            ProductFilter filter = ProductFilterFactory.matching(
+                    s.q(), s.categoryId(), s.status(), s.attrId(), s.dictValueId());
             ids = productQueries.findIds(filter);
         } else {
             ids = List.of();
