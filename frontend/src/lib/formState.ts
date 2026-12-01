@@ -141,6 +141,17 @@ function isFilled(field: FieldValue): boolean {
   }
 }
 
+/** Same rule as backend Completeness for required attrs (incl. inherited via effective defs). */
+export function missingRequiredCodes(
+  defs: EffectiveAttribute[],
+  valuesByDefId: Record<string, FieldValue>,
+): string[] {
+  return defs
+    .filter((def) => def.required)
+    .filter((def) => !isFilled(valuesByDefId[def.id] ?? emptyFieldValue(def)))
+    .map((def) => def.code)
+}
+
 function toScalars(field: FieldValue): ScalarValue[] {
   switch (field.kind) {
     case 'text':

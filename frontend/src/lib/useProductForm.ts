@@ -20,6 +20,7 @@ import {
   buildAttributesPayload,
   emptyFieldValue,
   emptyShell,
+  missingRequiredCodes,
   relinkByCode,
   shellFromDetail,
   valuesByCode,
@@ -133,6 +134,19 @@ export function useProductForm(mode: 'create' | 'edit', productId?: string) {
 
   const saveMutation = useMutation({
     mutationFn: async () => {
+      if (shell.status === 'ACTIVE') {
+        const missing = missingRequiredCodes(defs, valuesByDefId)
+        if (missing.length > 0) {
+          throw new ApiError('Product cannot be ACTIVE: missing required attributes', 422, {
+            code: 'ACTIVE_INCOMPLETE',
+            fields: missing.map((name) => ({
+              name,
+              code: 'REQUIRED',
+              message: 'Required attribute missing or empty',
+            })),
+          })
+        }
+      }
       const body: ProductWriteBody = {
         ean: shell.ean.trim(),
         name: shell.name.trim(),

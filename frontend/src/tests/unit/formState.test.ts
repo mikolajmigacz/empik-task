@@ -4,6 +4,7 @@ import type { ProductDetail } from '../../api/products'
 import {
   attrsFromDetail,
   buildAttributesPayload,
+  missingRequiredCodes,
   relinkByCode,
   type FieldValue,
 } from '../../lib/formState'
@@ -160,5 +161,24 @@ describe('relinkByCode', () => {
     }
     const out = relinkByCode(prev, [oldPublisher], [newOtherDict])
     expect(out['new-pub-2']).toEqual({ kind: 'dictionary', values: [null] })
+  })
+})
+
+describe('missingRequiredCodes', () => {
+  it('lists only empty required attributes', () => {
+    expect(
+      missingRequiredCodes(defs, {
+        t1: { kind: 'text', values: [''] },
+        b1: { kind: 'boolean', values: [null] },
+        n1: { kind: 'number', values: [''] },
+      }),
+    ).toEqual(['title'])
+    expect(
+      missingRequiredCodes(defs, {
+        t1: { kind: 'text', values: ['Kasacja'] },
+        b1: { kind: 'boolean', values: [null] },
+        n1: { kind: 'number', values: [''] },
+      }),
+    ).toEqual([])
   })
 })
