@@ -9,8 +9,11 @@ Thumbs.db
 # Cursor / local agent
 .cursor/
 
-# Local knowledge (not the app)
-docs/
+# Local knowledge (not the app) — keep pre-ship QA artifacts tracked
+docs/*
+!docs/qa/
+docs/qa/*
+!docs/qa/PRE-SHIP-*.md
 email.txt
 job_offer_desc.txt
 zadanie.md
