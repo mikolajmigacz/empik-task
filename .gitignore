@@ -1,0 +1,49 @@
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+*.swp
+
+# Cursor / local agent
+.cursor/
+
+# Local knowledge (not the app)
+docs/
+email.txt
+job_offer_desc.txt
+zadanie.md
+zadanie.pdf
+zadanie-full.txt
+zadanie*.txt
+zadanie*.pdf
+zadanie*.md
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Backend (Gradle)
+backend/.gradle/
+backend/build/
+backend/out/
+backend/bin/
+*.class
+*.jar
+!backend/gradle/wrapper/gradle-wrapper.jar
+
+# Frontend (Node)
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.log
+npm-debug.log*
+
+# Misc
+*.tmp
+coverage/
+.kotlin/
+
+.submission-snapshot/
